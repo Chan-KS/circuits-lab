@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuits Lab: Resistors, Ohm’s Law and the Breadboard</title>
+<meta name="description" content="Grade 9 AI & IoT student guide: circuit symbols, resistor colour code, Ohm’s law, series and parallel circuits, Tinkercad simulation and breadboard lab with Raspberry Pi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--ink:#14213D;--paper:#FBFBF8;--soft:#3F4A5C;--muted:#6B7385;--accent:#F2A541;--accent-dk:#B4530A;--tint:#EEF1F6;--line:#D9DEE7;--ok:#1E7A4F;--ok-bg:#E3F4EA;--bad:#A32D2D;--bad-bg:#FDECEC;--blue:#185FA5;--radius:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--soft);font:17px/1.65 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+h1,h2,h3,h4{font-family:'Space Grotesk',Inter,Arial,sans-serif;color:var(--ink);line-height:1.2;margin:1.6em 0 .5em}
+h1{font-size:clamp(30px,5vw,48px);margin:0 0 .3em}
+h2{font-size:30px;padding-top:8px}
+h3{font-size:22px}
+a{color:var(--blue)}
+img{max-width:100%;height:auto;display:block}
+.top{position:sticky;top:0;z-index:20;background:var(--ink);color:#DCE3EF;display:flex;align-items:center;gap:16px;padding:10px 20px}
+.top b{font-family:'Space Grotesk',sans-serif;color:#fff;font-size:17px}
+.top .bar{flex:1;height:6px;background:#2A3A61;border-radius:3px;overflow:hidden;max-width:320px;margin-left:auto}
+.top .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.menu-btn{display:none;background:none;border:1px solid #4A5A80;color:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1180px;margin:0 auto}
+nav.toc{position:sticky;top:56px;align-self:start;height:calc(100vh - 56px);overflow:auto;padding:28px 16px 28px 20px;border-right:1px solid var(--line)}
+nav.toc a{display:block;text-decoration:none;color:var(--soft);font-size:15px;padding:6px 10px;border-radius:8px}
+nav.toc a.sub{padding-left:24px;font-size:14px;color:var(--muted)}
+nav.toc a.on{background:var(--tint);color:var(--ink);font-weight:600}
+main{padding:32px 40px 120px;min-width:0}
+.hero{background:var(--ink);color:#DCE3EF;border-radius:20px;padding:36px 36px 30px;margin-bottom:28px}
+.hero h1{color:#fff}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.steps div{background:#1F2E52;border-radius:12px;padding:14px}
+.steps b{display:block;color:var(--accent);font-family:'Space Grotesk',sans-serif;font-size:26px}
+.steps span{font-size:14px}
+figure{margin:20px 0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+figure img{margin:0 auto;cursor:zoom-in}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15.5px;background:#fff}
+th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{font-family:'Space Grotesk',sans-serif;color:var(--ink);border-bottom:2px solid var(--ink)}
+.tablewrap{overflow-x:auto}
+.formula{font-family:'Space Grotesk',sans-serif;font-size:26px;color:var(--ink);background:var(--tint);border-radius:12px;padding:14px 20px;display:inline-block;margin:6px 0}
+.note{background:var(--tint);border-left:5px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+.warn{background:var(--bad-bg);border-left:5px solid var(--bad);color:#5E1A1A;padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+.warn h3{color:var(--bad);margin-top:0}
+.tool{background:#fff;border:2px solid var(--ink);border-radius:var(--radius);padding:18px 20px;margin:22px 0}
+.tool h3{margin-top:0;display:flex;align-items:center;gap:10px}
+.tool h3::before{content:"Try it";font-size:12px;letter-spacing:1px;text-transform:uppercase;background:var(--accent);color:var(--ink);padding:3px 8px;border-radius:6px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:10px 0}
+label{font-size:14px;font-weight:600;color:var(--ink);display:flex;flex-direction:column;gap:4px}
+input,select{font:inherit;font-size:16px;padding:8px 10px;border:1px solid #B9C1CF;border-radius:8px;background:#fff;color:var(--ink);min-width:120px}
+button{font:inherit;font-size:15px;font-weight:600;padding:9px 16px;border-radius:8px;border:none;background:var(--ink);color:#fff;cursor:pointer}
+button.ghost{background:var(--tint);color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.out{font-family:'Space Grotesk',sans-serif;font-size:24px;color:var(--ink);margin-top:10px;min-height:1.3em}
+.out small{display:block;font-family:Inter,sans-serif;font-size:14px;color:var(--muted)}
+.err{color:var(--bad);font-size:14px;min-height:1em}
+.resistor{height:70px;margin:14px 0;display:flex;align-items:center}
+.resistor .lead{height:5px;background:#9AA0A8;flex:1}
+.resistor .body{width:300px;height:56px;background:#E8D3A8;border:1px solid #B08A4A;border-radius:26px;position:relative}
+.resistor .band{position:absolute;top:0;width:18px;height:100%}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs button{background:var(--tint);color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.panel{display:none}
+.panel.on{display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.q p{margin:0 0 8px;color:var(--ink);font-weight:600}
+.fb{font-size:15px;margin-top:6px;min-height:1em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.check li{list-style:none;margin:6px 0}
+.check{padding-left:0}
+.check label{flex-direction:row;align-items:center;gap:10px;font-weight:400;color:var(--soft);font-size:16px}
+.check input{min-width:0;width:20px;height:20px}
+ol li,ul li{margin:4px 0}
+dialog{border:none;border-radius:14px;padding:10px;max-width:95vw;max-height:92vh}
+dialog img{max-height:84vh;width:auto;margin:auto}
+dialog::backdrop{background:rgba(20,33,61,.75)}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:60px;padding-top:16px}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{display:none;position:fixed;top:52px;left:0;right:0;height:auto;max-height:70vh;background:var(--paper);z-index:30;border-bottom:1px solid var(--line);border-right:none}
+  nav.toc.open{display:block}
+  .menu-btn{display:inline-block}
+  main{padding:20px 18px 100px}
+  .steps,.grid2{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){.steps,.grid2{grid-template-columns:1fr}.resistor .body{width:200px}}
+@media print{.top,nav.toc,.tool,.tabs{display:none}.panel{display:block}.layout{display:block}}
+</style>
+</head>
+<body>
+<header class="top">
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="toc">Menu</button>
+<b>Circuits Lab</b><span style="font-size:14px">Grade 9 AI &amp; IoT</span>
+<div class="bar" aria-hidden="true"><i id="progress"></i></div>
+</header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Sections">
+<a href="#goals">What you will do</a>
+<a href="#symbols">1 · Reading the parts</a>
+<a class="sub" href="#colour">Colour bands</a>
+<a href="#ohm">2 · Ohm’s law</a>
+<a class="sub" href="#ohm-calc">Calculator</a>
+<a href="#series">3 · Series and parallel</a>
+<a class="sub" href="#net-calc">Resistor combiner</a>
+<a href="#tools">4 · Breadboard, meter, safety</a>
+<a href="#step1">Lab step 1 · Calculate</a>
+<a href="#step2">Lab step 2 · Tinkercad</a>
+<a href="#step3">Lab step 3 · Build and measure</a>
+<a href="#step4">Lab step 4 · Compare</a>
+<a href="#check">Self-check quiz</a>
+<a href="#handin">Hand-in checklist</a>
+</nav>
+<main>
+
+<section class="hero" id="goals">
+<p class="eyebrow">Student guide · one lesson</p>
+<h1>Resistors, Ohm’s Law and the Breadboard</h1>
+<p>Today you calculate, simulate and build three resistor circuits powered by 3.3 V, then check that your numbers agree. Every circuit goes through the same four steps, and you keep evidence at each one.</p>
+<div class="steps">
+<div><b>1</b>Calculate<br><span>Photo of your working</span></div>
+<div><b>2</b>Simulate<br><span>Tinkercad screenshot</span></div>
+<div><b>3</b>Build<br><span>Photo of breadboard + Pi</span></div>
+<div><b>4</b>Measure<br><span>Photo of the meter + worksheet</span></div>
+</div>
+</section>
+
+<h3>By the end of the lesson you can</h3>
+<ol>
+<li>Read the symbols for a battery, a resistor and an LED, and tell + from −.</li>
+<li>Read a resistor’s value from its colour bands.</li>
+<li>Use Ohm’s law (V = I × R) to find voltage, current or resistance.</li>
+<li>Work out total resistance, current and voltage in series and parallel circuits.</li>
+<li>Measure voltage and current with a multimeter in Tinkercad and on a real breadboard.</li>
+</ol>
+
+<h2 id="symbols">Part 1 · Reading the parts</h2>
+<p>A schematic uses symbols instead of pictures, so anyone in the world can read it. You need three symbols today.</p>
+<figure><img src="assets/symbols.png" alt="Symbols: battery with long line plus and short line minus; resistor as zigzag or box; LED as a triangle with a bar, anode plus on the left, cathode minus on the right" loading="lazy"><figcaption>Figure 1. Battery, resistor and LED symbols.</figcaption></figure>
+<div class="tablewrap"><table>
+<tr><th>Part</th><th>How to find + and − on the real part</th><th>Does direction matter?</th></tr>
+<tr><td>Battery</td><td>Marked + and − on the case</td><td>Yes</td></tr>
+<tr><td>LED</td><td>Long leg = anode (+). Flat edge on the rim = cathode (−)</td><td>Yes. Backwards = no light</td></tr>
+<tr><td>Resistor</td><td>No markings</td><td>No</td></tr>
+</table></div>
+
+<h3 id="colour">Reading a resistor’s colour bands</h3>
+<p>Hold the resistor so the gold or silver band is on the right. Read from the left: band 1 is the first digit, band 2 is the second digit, band 3 tells you how many zeros to add.</p>
+<figure><img src="assets/resistor_220.png" alt="A resistor with bands red, red, brown, gold read as 2, 2, times 10, equals 220 ohms plus or minus 5 percent" loading="lazy"><figcaption>Figure 2. Our lab resistors: Red, Red, Brown, Gold = 220 Ω ±5%.</figcaption></figure>
+<p class="note">Memory aid: <b>BB ROY of Great Britain had a Very Good Wife</b> (Black, Brown, Red, Orange, Yellow, Green, Blue, Violet, Grey, White). ±5% means a real 220 Ω resistor measures anywhere from about 209 Ω to 231 Ω.</p>
+
+<div class="tool" id="band-tool">
+<h3>Colour band decoder</h3>
+<div class="resistor" aria-hidden="true"><div class="lead"></div><div class="body" id="rbody"><span class="band" id="b1" style="left:50px"></span><span class="band" id="b2" style="left:95px"></span><span class="band" id="b3" style="left:140px"></span><span class="band" id="b4" style="right:40px"></span></div><div class="lead"></div></div>
+<div class="row">
+<label>Band 1<select id="s1"></select></label>
+<label>Band 2<select id="s2"></select></label>
+<label>Band 3 (multiplier)<select id="s3"></select></label>
+<label>Band 4<select id="s4"><option value="5">Gold ±5%</option><option value="10">Silver ±10%</option></select></label>
+</div>
+<div class="out" id="bandOut" aria-live="polite"></div>
+</div>
+
+<h2 id="ohm">Part 2 · Voltage, current, resistance and Ohm’s law</h2>
+<p>Think of electricity as water in a pipe:</p>
+<div class="tablewrap"><table>
+<tr><th>Quantity</th><th>Symbol</th><th>Unit</th><th>Water idea</th></tr>
+<tr><td>Voltage</td><td>V</td><td>volt (V)</td><td>The push, like water pressure</td></tr>
+<tr><td>Current</td><td>I</td><td>ampere (A)</td><td>How much flows, like the flow rate</td></tr>
+<tr><td>Resistance</td><td>R</td><td>ohm (Ω)</td><td>How hard it is to flow, like a narrow pipe</td></tr>
+</table></div>
+<p>Ohm’s law links all three:</p>
+<p class="formula">V = I × R</p>
+<figure><img src="assets/ohms_triangle.png" alt="Ohm’s law triangle: V on top, I times R below. V equals I times R, I equals V divided by R, R equals V divided by I" loading="lazy"><figcaption>Figure 3. Cover the letter you want to find.</figcaption></figure>
+<h3>Watch your units</h3>
+<ul><li>1 mA = 0.001 A, so 5 mA = 0.005 A</li><li>1 kΩ = 1,000 Ω, so 2.2 kΩ = 2,200 Ω</li><li>To turn amps into milliamps, multiply by 1,000: 0.0075 A = 7.5 mA</li></ul>
+<h3>Worked examples</h3>
+<ol>
+<li>3.3 V across one 220 Ω resistor. Find I. → I = V ÷ R = 3.3 ÷ 220 = 0.015 A = <b>15 mA</b></li>
+<li>10 mA through a 220 Ω resistor. Find V. → V = I × R = 0.010 × 220 = <b>2.2 V</b></li>
+<li>A circuit takes 5 mA from 3.3 V. Find R. → R = V ÷ I = 3.3 ÷ 0.005 = <b>660 Ω</b></li>
+</ol>
+
+<div class="tool" id="ohm-calc">
+<h3>Ohm’s law calculator</h3>
+<p style="margin:0">Pick what you want to find, fill in the other two, then check your hand calculation.</p>
+<div class="row">
+<label>Find<select id="find"><option value="I">Current I</option><option value="V">Voltage V</option><option value="R">Resistance R</option></select></label>
+<label id="lv">Voltage (V)<input id="iv" type="number" step="any" min="0" value="3.3"></label>
+<label id="li">Current (mA)<input id="ii" type="number" step="any" min="0" value="15"></label>
+<label id="lr">Resistance (Ω)<input id="ir" type="number" step="any" min="0" value="220"></label>
+<button id="ohmGo">Calculate</button>
+</div>
+<div class="err" id="ohmErr" aria-live="polite"></div>
+<div class="out" id="ohmOut" aria-live="polite"></div>
+</div>
+
+<h2 id="series">Part 3 · Series and parallel</h2>
+<h3>Series: one path</h3>
+<ul>
+<li><b>Resistance adds up:</b> R total = R1 + R2 + R3 + …</li>
+<li><b>Current is the same everywhere</b> in the loop.</li>
+<li><b>Voltage is shared</b> between the resistors. A bigger resistor takes a bigger share. The shares add up to the supply voltage.</li>
+</ul>
+<p class="note"><b>Example:</b> two 220 Ω in series on 3.3 V. R total = 440 Ω. I = 3.3 ÷ 440 = 7.5 mA. Each resistor gets 0.0075 × 220 = 1.65 V, and 1.65 + 1.65 = 3.3 V ✓</p>
+<h3>Parallel: several paths</h3>
+<ul>
+<li><b>Total resistance gets smaller:</b> 1/R total = 1/R1 + 1/R2 + …</li>
+<li>Two resistors: R total = (R1 × R2) ÷ (R1 + R2). Equal resistors: R total = R ÷ (how many).</li>
+<li><b>Voltage is the same</b> across every branch.</li>
+<li><b>Current splits</b> between the branches. A smaller resistor takes more. The branch currents add up to the total.</li>
+</ul>
+<p class="note">In parallel, R total is always <b>smaller than the smallest resistor</b>, because every branch is another path for the current.</p>
+<h3>Combination circuits: solve in steps</h3>
+<ol>
+<li>Find the parallel part and replace it with one equivalent resistor.</li>
+<li>Now the circuit is simple series: add up R total.</li>
+<li>Use I = V ÷ R total to find the total current.</li>
+<li>Work back to find the voltage across each part and the current in each branch.</li>
+</ol>
+<div class="tablewrap"><table>
+<tr><th></th><th>Series</th><th>Parallel</th></tr>
+<tr><td><b>Resistance</b></td><td>Adds up (gets bigger)</td><td>Gets smaller</td></tr>
+<tr><td><b>Current</b></td><td>Same everywhere</td><td>Splits between branches</td></tr>
+<tr><td><b>Voltage</b></td><td>Splits between resistors</td><td>Same across every branch</td></tr>
+<tr><td><b>If one part breaks</b></td><td>Everything stops</td><td>Other branches keep working</td></tr>
+</table></div>
+
+<div class="tool" id="net-calc">
+<h3>Resistor combiner</h3>
+<p style="margin:0">Type resistor values in ohms, separated by commas (for example <code>330, 470</code>). Use it to check practice questions, not the lab circuits.</p>
+<div class="row">
+<label style="flex:1;min-width:220px">Resistors (Ω)<input id="netIn" type="text" value="330, 470"></label>
+<label>Supply (V)<input id="netV" type="number" step="any" min="0" value="5"></label>
+<button id="netGo">Combine</button>
+</div>
+<div class="err" id="netErr" aria-live="polite"></div>
+<div class="grid2"><div class="out" id="netS"></div><div class="out" id="netP"></div></div>
+</div>
+
+<h2 id="tools">Part 4 · Breadboard, multimeter and safety</h2>
+<h3>How a breadboard works</h3>
+<figure><img src="assets/bb_inside.png" alt="Breadboard diagram: the five holes a to e in column 4 are joined; the minus and plus rail rows are each joined along their length" loading="lazy"><figcaption>Figure 4. Inside the breadboard.</figcaption></figure>
+<ul>
+<li><b>Each numbered column (holes a–e) is one connection point.</b> The f–j half is separate.</li>
+<li><b>The power rails run along the board.</b> Bottom: the − row (black line) and the + row (red line).</li>
+<li><b>Two parts are connected only if they share a column</b> (or a rail).</li>
+<li><b>The two legs of one resistor must be in different columns.</b> Same column = shorted out, it does nothing.</li>
+</ul>
+<h3>Using the multimeter</h3>
+<figure><img src="assets/measuring.png" alt="Left: voltmeter connected across R1 in parallel, power on. Right: ammeter connected in series in the path, milliamp setting" loading="lazy"><figcaption>Figure 5. Voltage across (left), current in series (right).</figcaption></figure>
+<div class="tablewrap"><table>
+<tr><th>To measure</th><th>Meter setting</th><th>Where the probes go</th><th>Power</th></tr>
+<tr><td>Voltage</td><td>DC V</td><td>Across the part (parallel)</td><td>ON</td></tr>
+<tr><td>Current</td><td>mA</td><td>Break the path, meter in it (series)</td><td>ON</td></tr>
+<tr><td>Resistance</td><td>Ω</td><td>Across the part</td><td>OFF</td></tr>
+</table></div>
+<p>The red probe goes on the side closer to +. A minus sign on the display means the probes are swapped.</p>
+<h3>The Raspberry Pi as a 3.3 V supply</h3>
+<figure><img src="assets/pi_pins.png" alt="Raspberry Pi header: pin 1 is 3.3 volts, pin 6 is ground. Do not use pins 2 and 4, which are 5 volts" loading="lazy"><figcaption>Figure 6. Pin 1 = 3.3 V, pin 6 = GND.</figcaption></figure>
+<ul><li><b>Pin 1 (3.3 V)</b> → + rail with a red jumper. <b>Pin 6 (GND)</b> → − rail with a black jumper.</li><li>No code needed. The Pi just has to be on.</li></ul>
+<div class="warn"><h3>Safety rules</h3><ul>
+<li>Wire everything with the Pi <b>off</b>. Your teacher checks it, then you switch on.</li>
+<li><b>Never</b> connect 3.3 V straight to GND without a resistor (short circuit).</li>
+<li><b>Never</b> use pins 2 or 4 (5 V) in this lab.</li>
+<li><b>In mA mode the meter acts like a wire.</b> Never put the probes across a resistor or the supply in this mode. Ask your teacher before every current measurement.</li>
+<li>Measure resistance only with the power <b>off</b>.</li></ul></div>
+
+<h2 id="step1">Lab step 1 · Calculate on paper</h2>
+<p>Use your worksheet. Do <b>all three circuits on paper before you open Tinkercad.</b> Tinkercad checks your answers; it doesn’t give them to you. Every resistor is 220 Ω and the supply is 3.3 V. For each value write the formula, the numbers with units, and box the answer. Photo your working.</p>
+<div class="tabs" role="tablist" aria-label="Circuit">
+<button role="tab" aria-selected="true" aria-controls="cA" id="tA">Circuit A · series</button>
+<button role="tab" aria-selected="false" aria-controls="cB" id="tB">Circuit B · parallel</button>
+<button role="tab" aria-selected="false" aria-controls="cC" id="tC">Circuit C · combination</button>
+</div>
+<div class="panel on" id="cA" role="tabpanel" aria-labelledby="tA">
+<figure><img src="assets/schematic_A.png" alt="Circuit A: 3.3 volt source with R1, R2 and R3, each 220 ohms, in series" loading="lazy"><figcaption>Figure 7. Circuit A: three 220 Ω in series.</figcaption></figure>
+<p><b>Calculate:</b> R total, I total, and the voltage across R1, R2 and R3.<br><b>Hint:</b> add the resistors, then I = V ÷ R total. Your three voltages should add up to 3.3 V.</p>
+</div>
+<div class="panel" id="cB" role="tabpanel" aria-labelledby="tB">
+<figure><img src="assets/schematic_B.png" alt="Circuit B: 3.3 volt source with R1 and R2, each 220 ohms, in parallel" loading="lazy"><figcaption>Figure 8. Circuit B: two 220 Ω in parallel.</figcaption></figure>
+<p><b>Calculate:</b> R total, I total, the current through R1 and R2, and the voltage across each.<br><b>Hint:</b> each branch gets the full supply voltage. The branch currents add up to I total.</p>
+</div>
+<div class="panel" id="cC" role="tabpanel" aria-labelledby="tC">
+<figure><img src="assets/schematic_C.png" alt="Circuit C: R1 220 ohms in series with R2 and R3, each 220 ohms, in parallel, on 3.3 volts" loading="lazy"><figcaption>Figure 9. Circuit C: R1 in series with R2 ∥ R3.</figcaption></figure>
+<p><b>Calculate:</b> R total, I total, V across R1, V across the parallel pair, and the current through R2 and R3.<br><b>Hint:</b> first replace R2 and R3 with one equivalent resistor. Then it’s series.</p>
+</div>
+
+<h2 id="step2">Lab step 2 · Simulate in Tinkercad</h2>
+<p>The simulator uses perfect parts, so its readings should match your calculation almost exactly. If they don’t, look for a mistake in your maths or wiring.</p>
+<h3>Set up</h3>
+<ol>
+<li>Open the starter design your teacher shared, or start a new Circuits design.</li>
+<li>Tinkercad has no Raspberry Pi, so use the <b>Power Supply</b>. Click it and set <b>Voltage = 3.3</b>.</li>
+<li>Connect its red terminal to the bottom <b>+ rail</b> and its black terminal to the <b>− rail</b>.</li>
+</ol>
+<figure><img src="assets/tc_supply.jpg" alt="Tinkercad screenshot: the Power Supply selected, its settings panel showing Voltage 3.30" loading="lazy"><figcaption>Figure 10. Click the Power Supply to set its voltage.</figcaption></figure>
+<h3>Build each circuit</h3>
+<p>Place resistors exactly as shown. To set a value: click the resistor, type 220 and choose <b>Ω</b> (not kΩ). Pick a circuit:</p>
+<div class="tabs" role="tablist" aria-label="Breadboard layout">
+<button role="tab" aria-selected="true" aria-controls="lA" id="ltA">Circuit A</button>
+<button role="tab" aria-selected="false" aria-controls="lB" id="ltB">Circuit B</button>
+<button role="tab" aria-selected="false" aria-controls="lC" id="ltC">Circuit C</button>
+</div>
+<div class="panel on" id="lA" role="tabpanel" aria-labelledby="ltA">
+<figure><img src="assets/bb_A.png" alt="Circuit A layout: R1 b5 to b9, R2 c9 to c13, R3 d13 to d17, red wire from plus rail to a5, black wire from a17 to minus rail" loading="lazy"><figcaption>R1 b5–b9 · R2 c9–c13 · R3 d13–d17 · red + rail→a5 · black a17→− rail</figcaption></figure>
+<figure><img src="assets/tc_A.jpg" alt="Tinkercad: Circuit A on a breadboard with the power supply running" loading="lazy"><figcaption>Circuit A in Tinkercad, simulation running.</figcaption></figure>
+</div>
+<div class="panel" id="lB" role="tabpanel" aria-labelledby="ltB">
+<figure><img src="assets/bb_B.png" alt="Circuit B layout: R1 b5 to b9 and R2 d5 to d9, red wire from plus rail to a5, black wire from a9 to minus rail" loading="lazy"><figcaption>R1 b5–b9 · R2 d5–d9 · red + rail→a5 · black a9→− rail</figcaption></figure>
+<figure><img src="assets/tc_B.jpg" alt="Tinkercad: Circuit B on a breadboard with the power supply running" loading="lazy"><figcaption>Circuit B in Tinkercad, simulation running.</figcaption></figure>
+</div>
+<div class="panel" id="lC" role="tabpanel" aria-labelledby="ltC">
+<figure><img src="assets/bb_C.png" alt="Circuit C layout: R1 b5 to b9, R2 c9 to c13, R3 e9 to e13, red wire from plus rail to a5, black wire from a13 to minus rail" loading="lazy"><figcaption>R1 b5–b9 · R2 c9–c13 · R3 e9–e13 · red + rail→a5 · black a13→− rail</figcaption></figure>
+<figure><img src="assets/tc_C.jpg" alt="Tinkercad: Circuit C on a breadboard with the power supply running" loading="lazy"><figcaption>Circuit C in Tinkercad, simulation running.</figcaption></figure>
+</div>
+<h3>Measure with the Tinkercad multimeter</h3>
+<ol>
+<li>Search <b>Multimeter</b> in the Components panel and drag it onto the canvas.</li>
+<li>Click it and choose the <b>Mode</b>: Voltage, Current or Resistance.</li>
+<li>Draw a wire from each probe to a free hole. <b>Left terminal = Negative (−)</b>, right = Positive (+). Colour them black and red.</li>
+<li>Click <b>Start Simulation</b> and read the display.</li>
+<li>Screenshot <b>both the circuit and the reading</b>. Stop the simulation before moving wires.</li>
+</ol>
+<figure><img src="assets/tc_A_meter.jpg" alt="Tinkercad: a multimeter in voltage mode with its plus probe in column 5 and minus probe in column 9, across R1 of Circuit A" loading="lazy"><figcaption>Figure 11. Example: measuring the voltage across R1 (probes in columns 5 and 9).</figcaption></figure>
+<div class="tablewrap"><table>
+<tr><th>Circuit</th><th>Measurement</th><th>Probes in columns</th><th>Mode</th></tr>
+<tr><td>A</td><td>V across R1 / R2 / R3</td><td>5 &amp; 9 / 9 &amp; 13 / 13 &amp; 17</td><td>Voltage</td></tr>
+<tr><td>B</td><td>V across R1 (and R2)</td><td>5 &amp; 9</td><td>Voltage</td></tr>
+<tr><td>C</td><td>V across R1 / parallel pair</td><td>5 &amp; 9 / 9 &amp; 13</td><td>Voltage</td></tr>
+<tr><td>All</td><td>I total</td><td>Delete the red jumper; meter between + rail and column 5</td><td>Current</td></tr>
+<tr><td>All</td><td>R total</td><td>Stop simulation, disconnect supply, probes on first and last columns</td><td>Resistance</td></tr>
+</table></div>
+<p class="note">The Power Supply’s display also shows the total current. Use it to check your I total.</p>
+
+<h2 id="step3">Lab step 3 · Build and measure the real circuit</h2>
+<p>Build the same circuits on a real breadboard powered by the Raspberry Pi, in exactly the same columns as Tinkercad.</p>
+<h3>Before you build</h3>
+<ul class="check">
+<li><label><input type="checkbox" data-key="pre1">Pi is switched off</label></li>
+<li><label><input type="checkbox" data-key="pre2">Each 220 Ω resistor measured on its own (meter on Ω) and written on the worksheet</label></li>
+<li><label><input type="checkbox" data-key="pre3">Male-to-female jumpers ready: one red, one black</label></li>
+</ul>
+<h3>Build</h3>
+<ol>
+<li>Place the resistors in the same holes as the Tinkercad layout.</li>
+<li>Red jumper: Pi <b>pin 1 (3.3 V)</b> → + rail. Black jumper: Pi <b>pin 6 (GND)</b> → − rail.</li>
+<li>Short red wire: + rail → a5. Short black wire: last column (a17, a9 or a13) → − rail.</li>
+<li><b>Ask your teacher to check.</b> Then switch the Pi on.</li>
+<li>Photo the breadboard and Pi with the wires clearly visible.</li>
+</ol>
+<h3>Measure</h3>
+<ol>
+<li><b>Voltage:</b> meter on DC V (20 V range). Probes in the same columns as the Tinkercad table.</li>
+<li><b>Current:</b> meter on mA (200 mA range), red probe in the mA socket. Pull out the short red wire from a5. Red probe in the + rail, black probe in a free hole of column 5. Teacher checks first.</li>
+<li><b>Resistance (R total):</b> Pi off, both jumpers unplugged from the Pi. Meter on Ω, probes on the first and last columns.</li>
+<li>Photo each reading with the display readable and the probes visible.</li>
+</ol>
+<p>Write units exactly as the meter shows them (mV, mA, kΩ), then convert to match your paper answers.</p>
+
+<h2 id="step4">Lab step 4 · Compare and reflect</h2>
+<p>Paper and Tinkercad should match. The real circuit will be a little different, usually by less than 10%.</p>
+<p class="formula">% difference = |real − paper| ÷ paper × 100</p>
+<div class="tool">
+<h3>% difference calculator</h3>
+<div class="row">
+<label>Paper (calculated)<input id="pc" type="number" step="any" value="5"></label>
+<label>Real (measured)<input id="pm" type="number" step="any" value="4.8"></label>
+<button id="pGo">Work it out</button>
+</div>
+<div class="err" id="pErr" aria-live="polite"></div>
+<div class="out" id="pOut" aria-live="polite"></div>
+</div>
+<p>Why real circuits are different:</p>
+<ul>
+<li>Resistors have ±5% tolerance, so each one is about 209–231 Ω.</li>
+<li>The Pi’s “3.3 V” is really about 3.28–3.35 V.</li>
+<li>The meter has its own small error; wires and contacts add a little resistance.</li>
+</ul>
+<h3>Reflection questions (answer on your worksheet)</h3>
+<ol>
+<li>Did Tinkercad match your paper calculation? If not, what was wrong?</li>
+<li>Which real measurement was furthest from your calculation? Give two possible reasons.</li>
+<li>In Circuit B, why is R total smaller than either resistor?</li>
+<li>In Circuit C, why does R1 get twice as much voltage as R2?</li>
+<li>What would the total current be in Circuit B with a third 220 Ω resistor in parallel?</li>
+</ol>
+
+<h2 id="check">Self-check quiz</h2>
+<p>These use different numbers from the lab, so you can practise the method.</p>
+<div class="q" data-ans="1000" data-tol="0.01"><p>1. Brown, Black, Red, Gold = how many ohms?</p><div class="row"><input type="number" step="any" aria-label="Answer in ohms"><button class="ghost">Check</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="q" data-ans="10" data-tol="0.02"><p>2. 5 V across 500 Ω. Current in mA?</p><div class="row"><input type="number" step="any" aria-label="Answer in milliamps"><button class="ghost">Check</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="q" data-ans="800" data-tol="0.01"><p>3. 330 Ω and 470 Ω in series. R total in Ω?</p><div class="row"><input type="number" step="any" aria-label="Answer in ohms"><button class="ghost">Check</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="q" data-ans="50" data-tol="0.01"><p>4. Two 100 Ω resistors in parallel. R total in Ω?</p><div class="row"><input type="number" step="any" aria-label="Answer in ohms"><button class="ghost">Check</button></div><div class="fb" aria-live="polite"></div></div>
+<div class="q" data-ans="200" data-tol="0.01"><p>5. 300 Ω and 600 Ω in parallel. R total in Ω?</p><div class="row"><input type="number" step="any" aria-label="Answer in ohms"><button class="ghost">Check</button></div><div class="fb" aria-live="polite"></div></div>
+<details><summary>Show worked answers</summary>
+<ol><li>1, 0, add two zeros = 1,000 Ω (1 kΩ)</li><li>I = 5 ÷ 500 = 0.01 A = 10 mA</li><li>330 + 470 = 800 Ω</li><li>100 ÷ 2 = 50 Ω</li><li>(300 × 600) ÷ (300 + 600) = 180,000 ÷ 900 = 200 Ω</li></ol>
+</details>
+
+<h2 id="handin">Hand-in checklist</h2>
+<p>Ticks are saved in this browser so you can come back to them.</p>
+<ul class="check" id="handList">
+<li><label><input type="checkbox" data-key="h1">Photo of handwritten calculations for Circuits A, B and C</label></li>
+<li><label><input type="checkbox" data-key="h2">Tinkercad screenshots with the reading visible</label></li>
+<li><label><input type="checkbox" data-key="h3">Photos of the real breadboard with the Pi</label></li>
+<li><label><input type="checkbox" data-key="h4">Photos of the multimeter readings</label></li>
+<li><label><input type="checkbox" data-key="h5">Worksheet: results tables and reflection completed</label></li>
+</ul>
+<button class="ghost" id="resetChecks">Clear my ticks</button>
+
+<footer>Circuits Lab student guide · Grade 9 AI &amp; IoT · Tinkercad screenshots from Autodesk Tinkercad Circuits.</footer>
+</main>
+</div>
+<dialog id="zoom" aria-label="Enlarged image"><img id="zoomImg" alt=""><form method="dialog" style="text-align:right;margin-top:6px"><button>Close</button></form></dialog>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  /* menu */
+  const toc=$('toc'),mb=$('menuBtn');
+  mb.addEventListener('click',()=>{const o=toc.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+  toc.addEventListener('click',e=>{if(e.target.tagName==='A'){toc.classList.remove('open');mb.setAttribute('aria-expanded',false);}});
+  /* progress + active section */
+  const links=[...toc.querySelectorAll('a')],targets=links.map(a=>document.querySelector(a.getAttribute('href')));
+  function onScroll(){
+    const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+    $('progress').style.width=Math.min(100,p*100)+'%';
+    let cur=0;targets.forEach((t,i)=>{if(t&&t.getBoundingClientRect().top<120)cur=i;});
+    links.forEach((a,i)=>a.classList.toggle('on',i===cur));
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  /* colour bands */
+  const C=[['Black','#1b1b1b'],['Brown','#7A4A1E'],['Red','#D7261E'],['Orange','#F07C12'],['Yellow','#F2D21B'],['Green','#2E9A45'],['Blue','#2563C9'],['Violet','#7B3FB8'],['Grey','#8C8C8C'],['White','#F4F4F4']];
+  const s1=$('s1'),s2=$('s2'),s3=$('s3'),s4=$('s4');
+  C.forEach((c,i)=>{s1.add(new Option(c[0]+' ('+i+')',i));s2.add(new Option(c[0]+' ('+i+')',i));});
+  C.slice(0,7).forEach((c,i)=>s3.add(new Option(c[0]+' (× '+Math.pow(10,i).toLocaleString()+')',i)));
+  s1.value=2;s2.value=2;s3.value=1;
+  function fmt(r){return r>=1e6?(r/1e6)+' MΩ':r>=1e3?(r/1e3)+' kΩ':r+' Ω';}
+  function band(){
+    const a=+s1.value,b=+s2.value,m=+s3.value,t=+s4.value,r=(a*10+b)*Math.pow(10,m);
+    $('b1').style.background=C[a][1];$('b2').style.background=C[b][1];$('b3').style.background=C[m][1];$('b4').style.background=t===5?'#C9A227':'#B8BDC4';
+    const lo=+(r*(1-t/100)).toPrecision(4),hi=+(r*(1+t/100)).toPrecision(4);
+    $('bandOut').innerHTML=fmt(r)+' ±'+t+'%<small>'+a+', '+b+', then '+m+' zero'+(m===1?'':'s')+' · a real one is between '+fmt(lo)+' and '+fmt(hi)+'</small>';
+  }
+  [s1,s2,s3,s4].forEach(s=>s.addEventListener('change',band));band();
+  /* Ohm calculator */
+  const find=$('find');
+  function ohmFields(){const f=find.value;$('lv').style.display=f==='V'?'none':'';$('li').style.display=f==='I'?'none':'';$('lr').style.display=f==='R'?'none':'';$('ohmOut').textContent='';$('ohmErr').textContent='';}
+  find.addEventListener('change',ohmFields);ohmFields();
+  ['iv','ii','ir'].forEach(id=>$(id).addEventListener('input',()=>$('ohmErr').textContent=''));
+  function round(x){return +x.toPrecision(4);}
+  $('ohmGo').addEventListener('click',()=>{
+    const f=find.value,V=parseFloat($('iv').value),ImA=parseFloat($('ii').value),R=parseFloat($('ir').value);
+    const need={I:[V,R],V:[ImA,R],R:[V,ImA]}[f];
+    if(need.some(x=>isNaN(x)||x<=0)){$('ohmErr').textContent='Enter both values as positive numbers first.';$('ohmOut').textContent='';return;}
+    let html='';
+    if(f==='I'){const I=V/R;html=round(I*1000)+' mA<small>I = V ÷ R = '+V+' ÷ '+R+' = '+round(I)+' A</small>';}
+    if(f==='V'){const I=ImA/1000;html=round(I*R)+' V<small>V = I × R = '+I+' A × '+R+' Ω</small>';}
+    if(f==='R'){const I=ImA/1000;html=round(V/I)+' Ω<small>R = V ÷ I = '+V+' ÷ '+I+' A</small>';}
+    $('ohmOut').innerHTML=html;
+  });
+  /* combiner */
+  $('netIn').addEventListener('input',()=>$('netErr').textContent='');
+  $('netGo').addEventListener('click',()=>{
+    const rs=$('netIn').value.split(/[,\s]+/).filter(Boolean).map(Number),V=parseFloat($('netV').value);
+    if(rs.length<2||rs.some(r=>isNaN(r)||r<=0)){$('netErr').textContent='Enter at least two positive resistor values, separated by commas.';$('netS').textContent='';$('netP').textContent='';return;}
+    if(isNaN(V)||V<=0){$('netErr').textContent='Enter a positive supply voltage.';return;}
+    const S=rs.reduce((a,b)=>a+b,0),P=1/rs.reduce((a,b)=>a+1/b,0);
+    $('netS').innerHTML='Series: '+round(S)+' Ω<small>I = '+round(V/S*1000)+' mA, same everywhere. V shares: '+rs.map(r=>round(V*r/S)+' V').join(', ')+'</small>';
+    $('netP').innerHTML='Parallel: '+round(P)+' Ω<small>I total = '+round(V/P*1000)+' mA. Branches: '+rs.map(r=>round(V/r*1000)+' mA').join(', ')+'</small>';
+  });
+  /* percent */
+  ['pc','pm'].forEach(id=>$(id).addEventListener('input',()=>$('pErr').textContent=''));
+  $('pGo').addEventListener('click',()=>{
+    const c=parseFloat($('pc').value),m=parseFloat($('pm').value);
+    if(isNaN(c)||isNaN(m)||c===0){$('pErr').textContent='Enter both numbers (the paper value cannot be 0).';$('pOut').textContent='';return;}
+    const d=Math.abs(m-c)/Math.abs(c)*100;
+    $('pOut').innerHTML=round(d)+'%<small>'+(d<=10?'Within 10%: a normal real-world difference.':'More than 10%: check your wiring, meter setting and units.')+'</small>';
+  });
+  /* tabs */
+  document.querySelectorAll('[role=tablist]').forEach(list=>{
+    const tabs=[...list.querySelectorAll('[role=tab]')];
+    tabs.forEach(t=>t.addEventListener('click',()=>{
+      tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);$(x.getAttribute('aria-controls')).classList.toggle('on',on);});
+    }));
+  });
+  /* quiz */
+  document.querySelectorAll('.q').forEach(q=>{
+    const inp=q.querySelector('input'),fb=q.querySelector('.fb'),ans=+q.dataset.ans,tol=+q.dataset.tol;
+    inp.addEventListener('input',()=>{fb.textContent='';fb.className='fb';});
+    q.querySelector('button').addEventListener('click',()=>{
+      const v=parseFloat(inp.value);
+      if(isNaN(v)){fb.textContent='Enter an answer first.';fb.className='fb no';return;}
+      const ok=Math.abs(v-ans)<=Math.abs(ans)*tol;
+      fb.textContent=ok?'Correct!':'Not yet. Check your units and try again.';fb.className='fb '+(ok?'ok':'no');
+    });
+  });
+  /* saved checklists */
+  const KEY='circuits-lab-checks';
+  let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){saved={};}
+  const boxes=[...document.querySelectorAll('.check input[data-key]')];
+  boxes.forEach(b=>{b.checked=!!saved[b.dataset.key];b.addEventListener('change',()=>{saved[b.dataset.key]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}});});
+  $('resetChecks').addEventListener('click',()=>{saved={};boxes.forEach(b=>b.checked=false);try{localStorage.removeItem(KEY);}catch(e){}});
+  /* image zoom */
+  const dlg=$('zoom'),zi=$('zoomImg');
+  document.querySelectorAll('figure img').forEach(img=>img.addEventListener('click',()=>{if(!dlg.showModal)return;zi.src=img.src;zi.alt=img.alt;dlg.showModal();}));
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+})();
+</script>
+</body>
+</html>
